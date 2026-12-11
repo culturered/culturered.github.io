@@ -9,7 +9,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { margin: 0; font: 17px/1.6 var(--body); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 .narrow { max-width: 800px; }
 a { color: var(--red); text-underline-offset: 3px; }
 h1, h2, h3, h4 { font-family: var(--title); margin: 0; line-height: 1.15; }
@@ -63,9 +63,8 @@ main > section { padding: 84px 0; }
 main > section.alt { background: var(--soft); }
 h2 { font-size: clamp(27px, 3.2vw, 38px); margin-bottom: 14px; }
 h3 { font-size: 22px; margin-bottom: 8px; } h3.gap, h2.gap { margin-top: 52px; }
-.sub { color: var(--mut); font-size: 18px; max-width: 800px; margin-bottom: 36px; }
+.sub { color: var(--mut); font-size: 18px; margin-bottom: 36px; }
 .lead { font-size: 21px; line-height: 1.5; }
-.intro { max-width: 800px; }
 .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 44px; border-top: 2px solid var(--ink); }
 .feat > div { padding: 22px 28px 0 0; } .feat > div + div { padding-left: 28px; border-left: 1px solid var(--hair); }
 .feat p { color: var(--mut); margin: 0; font-size: 16px; }
