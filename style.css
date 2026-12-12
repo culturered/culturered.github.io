@@ -42,7 +42,25 @@ p { margin: 0 0 14px; }
 /* hero */
 .hero { text-align: center; padding: 76px 0 48px; position: relative; overflow: hidden; }
 .hero .wrap { position: relative; }
-.globe { position: absolute; left: 50%; top: 50%; width: min(640px, 92vw); height: auto; transform: translate(-50%, -50%); color: var(--wine); opacity: .09; pointer-events: none; }
+.worldmap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.wm-track { position: absolute; top: 0; left: 0; height: min(100%, max(400px, 50vw)); display: flex; width: max-content; }
+.wm-track svg { height: 100%; width: auto; flex: none; overflow: visible; display: block; }
+.worldmap path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.worldmap .land { stroke: var(--red); stroke-width: 1; opacity: .3; }
+.worldmap .links path { stroke: var(--red); stroke-width: 1; opacity: .45; }
+.worldmap .arcs path { stroke: var(--red); stroke-width: 1.2; opacity: .5; stroke-dasharray: 5 7; }
+.worldmap .dots circle { fill: var(--red); }
+.worldmap .dots .halo { fill: none; stroke: var(--red); stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: .35; }
+.worldmap .dots .sm .halo { display: none; }
+.hero .wrap::before { content: ""; position: absolute; inset: -30px -6%; z-index: -1; background: radial-gradient(ellipse 58% 60% at 50% 46%, rgba(255,255,255,.93) 0, rgba(255,255,255,.86) 55%, rgba(255,255,255,0) 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .wm-track { animation: wm-drift 160s linear infinite; }
+  .worldmap .arcs path { animation: wm-flow 2.8s linear infinite; }
+  .worldmap .dots .halo { transform-box: fill-box; transform-origin: center; animation: wm-pulse 3.2s ease-out infinite; }
+}
+@keyframes wm-drift { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes wm-flow { to { stroke-dashoffset: -24; } }
+@keyframes wm-pulse { 0% { transform: scale(.4); opacity: .6; } 100% { transform: scale(1.9); opacity: 0; } }
 .flagrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 30px 0 0; }
 .flagrow img { width: 30px; height: 20px; object-fit: cover; border: 1px solid #D8CDCF; border-radius: 2px; }
 .eyebrow { font-weight: 700; font-size: 15.5px; letter-spacing: .02em; color: var(--red); margin-bottom: 20px; }
@@ -110,7 +128,7 @@ table { border-collapse: collapse; width: 100%; }
 .cmp thead tr:last-child th, .cmp thead th[rowspan] { border-bottom: 2px solid var(--ink); }
 .cmp td, .cmp tbody th { padding: 11px 8px; text-align: center; border-bottom: 1px solid var(--hair); }
 .cmp tbody th { text-align: left; font-weight: 400; white-space: nowrap; }
-.cmp .dash { color: var(--faint); } .cmp .part { font-style: italic; color: var(--mut); font-size: 14px; }
+.cmp .dash { color: var(--faint); } .cmp .partial { font-style: italic; color: var(--mut); font-size: 14px; }
 .cmp .ours th, .cmp .ours td { background: var(--redl); color: var(--red); font-weight: 700; border-bottom: 0; }
 
 /* pipeline */
